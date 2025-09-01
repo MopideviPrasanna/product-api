@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:munit="http://www.mulesoft.org/schema/mule/munit" xmlns:munit-tools="http://www.mulesoft.org/schema/mule/munit-tools"
+	xmlns="http://www.mulesoft.org/schema/mule/core" xmlns:doc="http://www.mulesoft.org/schema/mule/documentation"
+	xsi:schemaLocation="
+		http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+		http://www.mulesoft.org/schema/mule/munit http://www.mulesoft.org/schema/mule/munit/current/mule-munit.xsd
+		http://www.mulesoft.org/schema/mule/munit-tools  http://www.mulesoft.org/schema/mule/munit-tools/current/mule-munit-tools.xsd">
+	<munit:config name="hello-test-suite.xml" />
+	<munit:test name="hello-test-suite-helloFlowTest" doc:id="1ef3ddb7-c0fa-4036-9197-0943d48779a0" description="Test">
+		<munit:execution >
+			<munit:set-event doc:name="Set Event" doc:id="4ba567e3-aef8-4881-9a6b-4cfd869bbdee" >
+				<munit:attributes value='#[{queryParams:{firstName:"Kusuma",lastName:"Mopidevi"}}]' />
+			</munit:set-event>
+			<flow-ref doc:name="Flow-ref to helloFlow" doc:id="18f3c32a-85a1-4c41-a34a-49543dc25f88" name="helloFlow"/>
+		</munit:execution>
+		<munit:validation >
+			<logger level="INFO" doc:name="Logger" doc:id="5e9eb440-e944-4c92-b953-554e8ad9d6c4" message="#[payload]"/>
+			<munit-tools:assert-equals doc:name="Assert equals" doc:id="83b3ac24-0294-4f52-ad81-12c13090d2ec" actual="#[payload.message]" expected='#["Welcome Kusuma Mopidevi"]' message="Response is not correct"/>
+		</munit:validation>
+	</munit:test>
+
+
+</mule>

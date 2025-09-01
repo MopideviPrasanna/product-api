@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<mule xmlns:ee="http://www.mulesoft.org/schema/mule/ee/core" xmlns:http="http://www.mulesoft.org/schema/mule/http"
+	xmlns="http://www.mulesoft.org/schema/mule/core"
+	xmlns:doc="http://www.mulesoft.org/schema/mule/documentation" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.mulesoft.org/schema/mule/core http://www.mulesoft.org/schema/mule/core/current/mule.xsd
+http://www.mulesoft.org/schema/mule/http http://www.mulesoft.org/schema/mule/http/current/mule-http.xsd
+http://www.mulesoft.org/schema/mule/ee/core http://www.mulesoft.org/schema/mule/ee/core/current/mule-ee.xsd">
+	<http:listener-config name="HTTP_Listener_config" doc:name="HTTP Listener config" doc:id="c7d6e96e-0d81-48b0-85b7-db3709f2bf0f" >
+		<http:listener-connection host="0.0.0.0" port="8081" />
+	</http:listener-config>
+	<flow name="helloFlow" doc:id="8db6ccd8-be2d-4fcf-8612-21d8b47d4f61" >
+		<http:listener doc:name="Listener" doc:id="eec58108-5b24-470c-a2fe-7f98cb3a9244" config-ref="HTTP_Listener_config" path="/hello"/>
+		<logger level="INFO" doc:name="Logger" doc:id="e2e4c324-e67c-4fa8-9c15-8edb101ec67e" message="Hello flow is Started"/>
+		<ee:transform doc:name="Transform Message" doc:id="4c265513-3cc8-4f88-ac2e-90c3cb348205" >
+			<ee:message >
+				<ee:set-payload ><![CDATA[%dw 2.0
+output application/json
+---
+{
+	"message": "Welcome "++ attributes.queryParams.firstName as String ++ " " ++ attributes.queryParams.lastName as String 
+}]]></ee:set-payload>
+			</ee:message>
+		</ee:transform>
+		<logger level="INFO" doc:name="Logger" doc:id="2749a8c8-9415-4fd8-a9f2-2203d21166ad" message="Hello Flow is completed successfully"/>
+	</flow>
+</mule>
